@@ -57,19 +57,44 @@ Make sure to also set the needed environment variables.
 console transfer:generate
 ```
 
-### Wire event plugin
+### Register import process queue
+
+```php
+# src/Pyz/Client/RabbitMq/RabbitMqConfig.php
+
+...
+use SprykerDemo\Zed\ImportProcess\ImportProcessConfig;
+...
+
+protected function getQueueConfiguration(): array
+{
+    return [
+        ...
+        ImportProcessConfig::IMPORT_PROCESS_QUEUE,
+    ];
+}
 
 ```
-# src/Pyz/Zed/Event/EventDependencyProvider.php
 
-use SprykerDemo\Zed\ImportProcess\Communication\Plugin\Event\Subscriber\ImportProcessEventSubscriber;
+
+### Wire gueue message processor plugin
+
+```php
+# src/Pyz/Zed/Queue/QueueDependencyProvider.php
+
+...
+use SprykerDemo\Zed\ImportProcess\Communication\Plugin\Queue\ImportProcessQueueMessageProcessorPlugin;
+use SprykerDemo\Zed\ImportProcess\ImportProcessConfig;
+...
 
 // ...
 
-public function getEventSubscriberCollection(): EventSubscriberCollectionInterface
+protected function getProcessorMessagePlugins(Container $container): array
 {
-    // ...
-    $eventSubscriberCollection->add(new ImportProcessEventSubscriber());
+    return [
+        ...
+        ImportProcessConfig::IMPORT_PROCESS_QUEUE => new ImportProcessQueueMessageProcessorPlugin(),
+    ];
 });
 
 ```
