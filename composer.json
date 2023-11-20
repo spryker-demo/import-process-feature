@@ -5,10 +5,10 @@
     "license": "proprietary",
     "require": {
         "php": ">=8.0",
-        "spryker-demo/import-process": "*",
-        "spryker-demo/import-process-google-sheets": "*",
-        "spryker-demo/import-process-google-sheets-gui": "*",
-        "spryker-demo/import-process-gui": "*"
+        "spryker-demo/import-process": "^1.0.0",
+        "spryker-demo/import-process-google-sheets": "^1.0.0",
+        "spryker-demo/import-process-google-sheets-gui": "^1.0.0",
+        "spryker-demo/import-process-gui": "^1.0.0"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
