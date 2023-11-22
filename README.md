@@ -110,19 +110,19 @@ use SprykerDemo\Zed\ImportProcessSpreadsheet\Communication\Plugin\ImportProcess\
 
 // ...
 
-protected function getImportProcessPreExecutePlugins(): array
+protected function getImportProcessDataImportConfigurationBuilderPlugins(): array
 {
     return [
         // ...
-        new ImportProcessSpreadsheetPayloadDownloadPlugin(),
+        new ImportProcessSpreadsheetDataImportConfigurationBuilderPlugin(),
     ];
 }
 
-protected function getImportProcessPostExecutePlugins(): array
+protected function getImportProcessDataImportPostExecutePlugins(): array
 {
     return [
         // ...
-        new ImportProcessSpreadsheetPayloadCleanupPlugin(),
+        new ImportProcessSpreadsheetDataImportCleanupPlugin(),
     ];
 }
 
