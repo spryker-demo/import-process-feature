@@ -156,7 +156,7 @@ protected function getImportProcessDataImportPostExecutePlugins(): array
 # src/Pyz/Zed/ProductManagement/Presentation/Index/index.twig
 
 {% block action %}
-    {{ createActionButton('/import-process-spreadsheet-gui/index/select-sheet', 'Product Import from Spreadsheet' | trans) }}
+    {{ createActionButton('/import-process-spreadsheet-gui/index/select-sheet', 'import_process.google_sheets.data_import_from_spreadsheet' | trans) }}
     ...
 {% endblock %}
 ```
