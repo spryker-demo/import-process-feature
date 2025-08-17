@@ -3,6 +3,8 @@
     "type": "metapackage",
     "description": "Import process [feature]",
     "license": "proprietary",
+    "minimum-stability": "dev",
+    "prefer-stable": true,
     "require": {
         "php": ">=8.2",
         "spryker-demo/import-process": "^1.0.0",
@@ -10,14 +12,9 @@
         "spryker-demo/import-process-google-sheets-gui": "^1.0.0",
         "spryker-demo/import-process-gui": "^1.0.0"
     },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
     "extra": {
         "branch-alias": {
-            "dev-master": "1.0.x-dev"
+            "dev-main": "1.0.x-dev"
         }
-    },
-    "config": {
-        "sort-packages": true
     }
 }
